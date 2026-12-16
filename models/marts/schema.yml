@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: fct_orders
+    description: One row per non-cancelled order.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['PLACED', 'SHIPPED', 'DELIVERED', 'RETURNED']
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
